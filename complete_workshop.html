@@ -41,12 +41,14 @@
     .file-extra{margin:12px 0}.file-extra summary{cursor:pointer;color:var(--purple);font-weight:700}.file-extra pre{margin-top:8px}
     .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.milestone{border-top:5px solid var(--purple);padding:16px 4px}.milestone strong{font-size:1.65rem;display:block}.milestone p{font-size:1rem;color:var(--muted)}
     .flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.flow span{padding:14px 18px;background:white;border:1px solid var(--line);border-radius:12px;font-weight:700}.flow b{color:var(--purple)}
+    .meme-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:24px;align-items:center}
+    .meme{margin:0}.meme img{display:block;width:100%;height:auto;border-radius:12px}.meme figcaption{margin-top:6px;color:var(--muted);font-size:.75rem;line-height:1.4}
     .hero{background:linear-gradient(125deg,#f6f7fc 40%,#e9e6fa)}
     .dark{background:var(--dark);color:white}.dark::before{background:#47367b;opacity:.32}.dark .eyebrow{color:#c3b4ff}.dark .lead,.dark p{color:#cad2e4}
     .big-number{font-size:2.4rem;font-weight:800;color:var(--purple)}
     .footer{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(18px,4vw,60px);background:#ffffffed;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
     .nav{display:flex;align-items:center;gap:10px}.nav button{background:white;border:1px solid #ccd3e0;border-radius:8px;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer}.nav button:disabled{opacity:.45;cursor:default}.nav button:focus-visible,a:focus-visible{outline:3px solid #805bdd;outline-offset:2px}.count{min-width:55px;text-align:center;font-variant-numeric:tabular-nums}.progress{position:fixed;z-index:6;bottom:0;left:0;height:4px;background:var(--purple);transition:width .2s}
-    @media(max-width:760px){.two,.three,.four,.timeline,.code-layout,.code-layout.equal{grid-template-columns:1fr}.slide{padding-bottom:115px}.slide::before{display:none}.footer .hint{display:none}pre{max-height:50vh}}
+    @media(max-width:760px){.two,.three,.four,.timeline,.code-layout,.code-layout.equal,.meme-layout{grid-template-columns:1fr}.meme{max-width:320px}.slide{padding-bottom:115px}.slide::before{display:none}.footer .hint{display:none}pre{max-height:50vh}}
     @media print{body{background:white}.slide,.slide.active{display:block;min-height:100vh;page-break-after:always;overflow:visible}.slide::before,.footer,.progress{display:none}pre{max-height:none;white-space:pre-wrap}}
   </style>
 </head>
@@ -1081,6 +1083,7 @@ class _ChatScreenState extends State&lt;ChatScreen&gt; {
 
 <section class="slide">
   <div class="eyebrow">Day 1 checkpoint</div><h2>Pause and verify</h2>
+  <div class="meme-layout"><div>
   <div class="grid three">
     <div class="card"><h3>1 · Start</h3><p>Firebase initializes and the account screen appears.</p></div>
     <div class="card"><h3>2 · Sign up / in</h3><p>Use a dummy account; verify errors are understandable.</p></div>
@@ -1088,6 +1091,11 @@ class _ChatScreenState extends State&lt;ChatScreen&gt; {
   </div>
   <div class="note">Do not expect chat history after sign-out or restart in this version.</div>
   <p class="explanation"><strong>Purpose:</strong> Verify startup and the workshop account flow before adding AI; this makes later failures easier to isolate.</p>
+  </div>
+  <figure class="meme">
+    <img src="workshop_memes/honest-work.jpg" alt="It ain't much, but it's honest work: David Brandt smiling in a field.">
+    <figcaption>Our first working app! Image: Cakelot1, based on a USDA photo; public domain. <a href="https://commons.wikimedia.org/wiki/File:Farmer_meme_with_apostrophe.jpg">Source</a></figcaption>
+  </figure></div>
 </section>
 
 <section class="slide dark">
@@ -2100,6 +2108,7 @@ flutter run --dart-define=OPENROUTER_API_KEY=your_key_here</code></pre>
 
 <section class="slide">
   <div class="eyebrow">Troubleshooting</div><h2>Work from the symptom outward</h2>
+  <div class="meme-layout"><div>
   <div class="grid two">
     <div class="card"><h3>Firebase initialization fails</h3><p>Check platform configuration and restart. Confirm the Android package or web app belongs to the intended project.</p></div>
     <div class="card"><h3>Login / signup fails</h3><p>Check dummy account fields, case, rules and network. Rules may deny the request; Firestore may request an index.</p></div>
@@ -2107,6 +2116,11 @@ flutter run --dart-define=OPENROUTER_API_KEY=your_key_here</code></pre>
     <div class="card"><h3>No device appears</h3><p>Run <code>flutter doctor</code> and <code>flutter devices</code>; start an emulator or use Chrome.</p></div>
   </div>
   <p class="explanation"><strong>Debugging approach:</strong> Identify which layer failed first—device, Firebase, account query or AI request—then inspect that layer's error and configuration.</p>
+  </div>
+  <figure class="meme">
+    <img src="workshop_memes/y-u-no.jpg" alt="LEGO Y U NO face with the caption: API key, Y U NO work?">
+    <figcaption>Image: Ochre Jelly, public domain; caption added. <a href="https://commons.wikimedia.org/wiki/File:LEGO_%22Y_U_NO_%22_meme_(Free_to_use).jpg">Source and rights</a></figcaption>
+  </figure></div>
 </section>
 
 <section class="slide dark">
@@ -2152,9 +2166,15 @@ flutter run --dart-define=OPENROUTER_API_KEY=your_key_here</code></pre>
 
 <section class="slide hero">
   <div class="eyebrow">Workshop complete</div><h1>Happy building!</h1>
+  <div class="meme-layout"><div>
   <p class="lead">Ask questions. Experiment carefully. Improve the assistant. Share what you learned.</p>
   <div class="note">Remember: Firebase Authentication and secure backend rules are essential before real-world use.</div>
   <p class="explanation"><strong>Next action:</strong> Choose an improvement, break it into small steps and share both the result and what you learned.</p>
+  </div>
+  <figure class="meme">
+    <img src="workshop_memes/pizza-cat.jpg" alt="A cat poses next to a certificate, captioned: Me after my first Flutter app works.">
+    <figcaption>Pizza Cat: U.S. Air Force, public domain in the U.S.; cropped and caption added. <a href="https://commons.wikimedia.org/wiki/File:PizzaCat.jpg">Source and rights</a></figcaption>
+  </figure></div>
 </section>
 
 </main>
