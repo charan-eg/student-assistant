@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "576605860353",
+    "project_id": "ckula-ai-student-asst-1",
+    "storage_bucket": "ckula-ai-student-asst-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:576605860353:android:a1e76a94f8679999144600",
+        "android_client_info": {
+          "package_name": "student.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkDLPcdIYplsspWC7-evT28kNz7tx0JLM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter AI Student Assistant — Complete Workshop</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243a;--muted:#5e6b80;--purple:#6644c0;--blue:#2266d3;--pale:#f4f6fb;--line:#e1e6f0;--gold:#ffdf94;--dark:#111c33}
+    *{box-sizing:border-box}
+    body{margin:0;background:#111c33;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+    .slide{display:none;position:relative;min-height:100vh;padding:clamp(28px,5vw,68px) clamp(24px,6vw,86px) 100px;background:var(--pale);overflow-y:auto}
+    .slide.active{display:block}
+    .slide::before{content:"";position:absolute;top:-190px;right:-90px;width:340px;height:340px;border-radius:50%;background:#e8e4fa;opacity:.65;pointer-events:none}
+    .slide>*{position:relative}
+    .eyebrow{font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+    h1{font-size:clamp(2.5rem,5vw,4.7rem);line-height:1.04;letter-spacing:-.04em;margin:.2em 0}
+    h2{font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.08;letter-spacing:-.035em;margin:.2em 0 .55em}
+    h3{font-size:1.2rem;margin:0 0 .45rem}
+    p,li{font-size:clamp(1rem,1.35vw,1.25rem);line-height:1.48}
+    p{margin:.5em 0}
+    li{margin:.38em 0}
+    ul,ol{padding-left:1.3em;margin:.4em 0}
+    a{color:var(--blue)}
+    .lead{font-size:clamp(1.2rem,2vw,1.7rem);color:var(--muted);max-width:950px}
+    .grid{display:grid;gap:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 26px #17243a08}
+    .card p,.card li{font-size:1rem;color:var(--muted)}
+    .code-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:22px;align-items:start}
+    .code-layout.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+    pre{margin:0;padding:20px;background:#152039;color:#e8efff;border-radius:14px;overflow:auto;max-height:68vh;font:clamp(.76rem,1.05vw,1rem)/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+    code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    :not(pre)>code{background:#e9e9f7;border-radius:4px;padding:.05em .25em;font-size:.9em}
+    .label{display:inline-block;margin-bottom:8px;color:var(--muted);font-size:.85rem;font-weight:700}
+    .note,.warning{padding:14px 18px;border-radius:12px;margin-top:16px;font-size:1rem;line-height:1.45}
+    .note{background:#e9edff;border-left:4px solid var(--purple)}
+    .warning{background:#fff1cf;border-left:4px solid #bc8015}
+    .explanation{margin-top:16px;font-size:1rem;line-height:1.45;color:var(--ink)}
+    .explanation strong{color:var(--purple)}
+    .dark .explanation strong{color:#c3b4ff}
+    .file-instruction{margin:12px 0;font-size:1rem;font-weight:600;color:var(--purple)}
+    .file-extra{margin:12px 0}.file-extra summary{cursor:pointer;color:var(--purple);font-weight:700}.file-extra pre{margin-top:8px}
+    .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.milestone{border-top:5px solid var(--purple);padding:16px 4px}.milestone strong{font-size:1.65rem;display:block}.milestone p{font-size:1rem;color:var(--muted)}
+    .flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.flow span{padding:14px 18px;background:white;border:1px solid var(--line);border-radius:12px;font-weight:700}.flow b{color:var(--purple)}
+    .hero{background:linear-gradient(125deg,#f6f7fc 40%,#e9e6fa)}
+    .dark{background:var(--dark);color:white}.dark::before{background:#47367b;opacity:.32}.dark .eyebrow{color:#c3b4ff}.dark .lead,.dark p{color:#cad2e4}
+    .big-number{font-size:2.4rem;font-weight:800;color:var(--purple)}
+    .footer{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(18px,4vw,60px);background:#ffffffed;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+    .nav{display:flex;align-items:center;gap:10px}.nav button{background:white;border:1px solid #ccd3e0;border-radius:8px;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer}.nav button:disabled{opacity:.45;cursor:default}.nav button:focus-visible,a:focus-visible{outline:3px solid #805bdd;outline-offset:2px}.count{min-width:55px;text-align:center;font-variant-numeric:tabular-nums}.progress{position:fixed;z-index:6;bottom:0;left:0;height:4px;background:var(--purple);transition:width .2s}
+    @media(max-width:760px){.two,.three,.four,.timeline,.code-layout,.code-layout.equal{grid-template-columns:1fr}.slide{padding-bottom:115px}.slide::before{display:none}.footer .hint{display:none}pre{max-height:50vh}}
+    @media print{body{background:white}.slide,.slide.active{display:block;min-height:100vh;page-break-after:always;overflow:visible}.slide::before,.footer,.progress{display:none}pre{max-height:none;white-space:pre-wrap}}
+  </style>
+</head>
+<body>
+<main id="deck">
+
+<section class="slide active hero">
+  <div class="eyebrow">Two-day hands-on workshop</div>
+  <h1>Build an AI Student<br><span style="color:var(--purple)">Assistant with Flutter</span></h1>
+  <p class="lead">One continuous journey: Flutter foundations → mobile and web UI → Firebase login → generative AI → your challenge.</p>
+  <p class="explanation"><strong>Why this project?</strong> A student assistant brings together interface design, application state, a database and an AI service in one practical example.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Introduction</div><h2>What will we build?</h2>
+  <div class="grid three">
+    <div class="card"><div class="big-number">01</div><h3>Sign in</h3><p>Create a workshop account and enter the assistant.</p></div>
+    <div class="card"><div class="big-number">02</div><h3>Ask a question</h3><p>Send a study question and receive a generative AI response.</p></div>
+    <div class="card"><div class="big-number">03</div><h3>Run anywhere</h3><p>Use the same Flutter codebase for web and mobile.</p></div>
+  </div>
+  <div class="warning"><strong>Important:</strong> this teaching project uses an intentionally insecure Firestore login. Use dummy credentials only; never deploy it for real users.</div>
+  <p class="explanation"><strong>How it fits together:</strong> After the workshop login, the chat screen sends a question to an AI service and displays the returned text.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Workshop roadmap</div><h2>One flow across two days</h2>
+  <div class="grid two">
+    <div class="card"><h3>Day 1 · Foundations and interface</h3><ul><li>Flutter, Dart, widgets and state</li><li>Create the app and build the chat UI</li><li>Configure Firebase and implement workshop login/signup</li></ul></div>
+    <div class="card"><h3>Day 2 · AI and application polish</h3><ul><li>Connect OpenRouter and show replies</li><li>Handle loading, errors and responsiveness</li><li>Verify the app and introduce the one-week challenge</li></ul></div>
+  </div>
+  <div class="note">Reserve approximately the final 30 minutes of Day 2 for the challenge briefing.</div>
+  <p class="explanation"><strong>Learning sequence:</strong> Build and understand the interface first; then connect external services and discuss how to improve the result.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Learning outcomes</div><h2>By the end, you can…</h2>
+  <div class="grid two">
+    <div class="card"><h3>Explain Flutter</h3><p>Describe widgets, declarative UI, layout, state and hot reload.</p></div>
+    <div class="card"><h3>Build a chat screen</h3><p>Compose a responsive interface with message bubbles and input.</p></div>
+    <div class="card"><h3>Connect services</h3><p>Use Firestore for the workshop account flow and an AI API for responses.</p></div>
+    <div class="card"><h3>Improve the app</h3><p>Identify security limitations and independently implement an enhancement.</p></div>
+  </div>
+  <p class="explanation"><strong>Outcome:</strong> You should be able to trace a question from the input field through the service and back to the screen, and explain the security limitations.</p>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">Part 1 · Theory</div><h1>Meet Flutter<br>and Dart</h1>
+  <p class="lead">First understand the ideas; then apply each one in the Student Assistant.</p>
+  <p class="explanation"><strong>Key distinction:</strong> Dart is the programming language; Flutter is the toolkit we use to build the interface with it.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Flutter history</div><h2>A brief timeline</h2>
+  <div class="timeline">
+    <div class="milestone"><strong>2015</strong><p>An early project called <em>Sky</em> explored a new approach to mobile UI.</p></div>
+    <div class="milestone"><strong>2018</strong><p>Flutter 1.0 became the first stable release, targeting Android and iOS.</p></div>
+    <div class="milestone"><strong>2021</strong><p>Flutter 2 expanded stable support to web and introduced sound null safety.</p></div>
+    <div class="milestone"><strong>2022 →</strong><p>Flutter 3 broadened stable desktop support; the ecosystem continues to evolve.</p></div>
+  </div>
+  <p><a href="https://developers.googleblog.com/en/flutter-10-googles-portable-ui-toolkit/">Flutter 1.0 announcement</a> · <a href="https://docs.flutter.dev/release/archive">Flutter release archive</a></p>
+  <p class="explanation"><strong>Why it matters:</strong> Flutter grew from a mobile UI experiment into a toolkit for multiple platforms, making shared application code practical.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Flutter</div><h2>What is Flutter?</h2>
+  <div class="grid three">
+    <div class="card"><h3>A UI toolkit</h3><p>Build interfaces using reusable components called widgets.</p></div>
+    <div class="card"><h3>Cross-platform</h3><p>Share Dart code across Android, iOS, web and desktop while adapting where necessary.</p></div>
+    <div class="card"><h3>Open source</h3><p>The framework and its package ecosystem provide tools for app development.</p></div>
+  </div>
+  <div class="note"><strong>In our project:</strong> one chat interface adapts to a phone or a wider browser window.</div>
+  <p class="explanation"><strong>Remember:</strong> Shared UI code reduces duplication, but platform-specific setup and testing are still needed.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Architecture</div><h2>From Dart code to pixels</h2>
+  <div class="flow"><span>Your Dart code</span><b>→</b><span>Flutter framework</span><b>→</b><span>Flutter engine</span><b>→</b><span>Platform embedder / browser</span></div>
+  <div class="grid three" style="margin-top:24px">
+    <div class="card"><h3>1 · Framework</h3><p>Our Dart code describes widgets. The framework arranges them, handles gestures and prepares the scene.</p></div>
+    <div class="card"><h3>2 · Engine</h3><p>The engine renders the scene, including shapes and text, and supports the Dart runtime.</p></div>
+    <div class="card"><h3>3 · Platform integration</h3><p>The Android or iOS embedder, or the browser on web, provides a display surface and connects input and platform services.</p></div>
+  </div>
+  <div class="note"><strong>Example:</strong> <code>ChatScreen</code> builds a message bubble → Flutter lays it out → the engine draws it → it appears in the app. A tap travels back through the platform to Flutter's gesture system.</div>
+  <p><a href="https://docs.flutter.dev/resources/architectural-overview">Flutter architectural overview</a></p>
+  <p class="explanation"><strong>Takeaway:</strong> Your code describes the interface; Flutter and the host platform cooperate to display it and receive interactions.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Dart</div><h2>The language behind the UI</h2>
+  <div class="code-layout equal">
+    <div><div class="label">Dart fundamentals</div><pre><code>final name = 'Student';
+bool isLoading = false;
+String? error;
+
+String greet(String name) {
+  return 'Hello, $name';
+}
+
+final messages = &lt;String&gt;['Hi'];</code></pre></div>
+    <div><ul><li><code>final</code>: assign once.</li><li><code>bool</code>, <code>String</code> and <code>List</code>: types describe values.</li><li><code>String?</code>: a nullable value may be absent.</li><li>Classes group related data and behavior.</li></ul><div class="note">We use these concepts for loading state, validation errors and messages.</div></div>
+  </div>
+  <p class="explanation"><strong>Reading the example:</strong> <code>greet</code> takes a string and returns another string; <code>$name</code> inserts the value into the result.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Declarative UI</div><h2>Describe what the UI should look like</h2>
+  <div class="code-layout equal">
+    <div><div class="label">UI is a function of state</div><pre><code>isLoading
+    ? const CircularProgressIndicator()
+    : const Text('Sign in')</code></pre></div>
+    <div><p>Instead of manually editing a view step by step, describe the widget for the current state.</p><p>When state changes, Flutter rebuilds the affected part of the widget tree.</p><div class="note">When a request is running, our sign-in button displays a spinner.</div></div>
+  </div>
+  <p><a href="https://docs.flutter.dev/flutter-for/declarative">Introduction to declarative UI</a></p>
+  <p class="explanation"><strong>Reading the expression:</strong> When <code>isLoading</code> is true the spinner is chosen; otherwise the label is chosen. A rebuild reflects the new state.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Widgets</div><h2>Everything on screen is composed</h2>
+  <div class="code-layout equal">
+    <div><pre><code>Scaffold(
+  appBar: AppBar(
+    title: const Text('Student Assistant'),
+  ),
+  body: Column(
+    children: [
+      Expanded(child: messageList),
+      messageInput,
+    ],
+  ),
+)</code></pre></div>
+    <div><ul><li><strong>Scaffold:</strong> a screen structure.</li><li><strong>Column:</strong> children arranged vertically.</li><li><strong>Expanded:</strong> the message list takes available space.</li><li><strong>Text:</strong> content on screen.</li></ul><p class="label">Illustrative excerpt; <code>messageList</code> and <code>messageInput</code> represent widgets.</p></div>
+  </div>
+  <p class="explanation"><strong>Widget tree:</strong> Each nested widget contributes one part of the screen; the parent combines its children into a larger interface.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Layout</div><h2>Constraints go down; sizes go up</h2>
+  <div class="grid three">
+    <div class="card"><h3>Row / Column</h3><p>Arrange child widgets horizontally or vertically.</p></div>
+    <div class="card"><h3>Expanded</h3><p>Shares remaining space inside a Row or Column.</p></div>
+    <div class="card"><h3>Padding / constraints</h3><p>Add breathing room and limit width for readability.</p></div>
+  </div>
+  <div class="note"><strong>In our project:</strong> the message list expands; the composer stays at the bottom; a maximum width keeps web content readable.</div>
+  <p class="explanation"><strong>Layout rule:</strong> A parent tells its child the allowed size; the child chooses a size within those limits and the parent positions it.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · State</div><h2>Stateless versus stateful widgets</h2>
+  <div class="grid two">
+    <div class="card"><h3>StatelessWidget</h3><p>Displays UI based on inputs. Example: <code>MessageBubble</code> receives a message.</p></div>
+    <div class="card"><h3>StatefulWidget</h3><p>Owns changing state. Example: <code>ChatScreen</code> stores messages and loading status.</p></div>
+  </div>
+  <pre style="margin-top:18px"><code>setState(() {
+  _isLoading = true;
+  _messages.add(userMessage);
+});</code></pre>
+  <p><code>setState</code> schedules a rebuild after we update the state.</p>
+  <p class="explanation"><strong>In this example:</strong> Adding a message changes the list, and setting loading to true tells the rebuilt screen to show progress.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Async programming</div><h2>Networks take time</h2>
+  <div class="code-layout equal">
+    <div><pre><code>try {
+  final reply = await _aiService.sendMessage(text);
+  // Update the UI after the response.
+} catch (error) {
+  // Report the failure to the student.
+} finally {
+  // Stop the loading indicator.
+}</code></pre></div>
+    <div><p><strong>Future:</strong> a value that completes later.</p><p><strong>async / await:</strong> write asynchronous code in a readable sequence.</p><p><strong>try / catch / finally:</strong> handle success, failure and cleanup.</p><p class="label">Illustrative excerpt; the project displays a SnackBar on failure.</p></div>
+  </div>
+  <p class="explanation"><strong>Why await?</strong> The UI can remain responsive while the request is in flight; <code>finally</code> runs whether the request succeeds or fails.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Development loop</div><h2>Hot reload, restart and full restart</h2>
+  <div class="grid three">
+    <div class="card"><h3>Hot reload</h3><p>Apply many UI/code edits quickly while preserving app state.</p></div>
+    <div class="card"><h3>Hot restart</h3><p>Restart the Dart application and reset its in-memory state.</p></div>
+    <div class="card"><h3>Full restart</h3><p>Stop and rerun after changes such as compile-time defines or platform setup.</p></div>
+  </div>
+  <div class="note">Changing an API key passed with <code>--dart-define</code> requires a full restart.</div>
+  <p class="explanation"><strong>Choose the lightest option:</strong> Try hot reload for a visual change; restart when initialization or platform configuration must run again.</p>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">Part 2 · Environment</div><h1>Set up the tools<br>and create the app</h1>
+  <p class="lead">Checkpoint: run a Flutter app in Chrome before adding services.</p>
+  <p class="explanation"><strong>Why start here?</strong> A working local Flutter setup separates installation problems from later Firebase or AI configuration problems.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Setup · macOS and Windows</div><h2>Install Flutter and your editor</h2>
+  <div class="grid two">
+    <div class="card"><h3>macOS</h3><p>Install the Flutter SDK; add its <code>bin</code> folder to PATH. VS Code and its Flutter extension are suitable for the workshop.</p></div>
+    <div class="card"><h3>Windows</h3><p>Install Git for Windows and the Flutter SDK. Add <code>flutter\bin</code> to PATH; reopen PowerShell or VS Code.</p></div>
+  </div>
+  <pre style="margin-top:18px"><code>flutter --version
+flutter doctor
+flutter devices</code></pre>
+  <p><a href="https://docs.flutter.dev/install">Official Flutter installation guide</a></p>
+  <p class="explanation"><strong>Read the output:</strong> <code>--version</code> confirms the SDK, <code>doctor</code> reports missing tools, and <code>devices</code> lists available run targets.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Setup · Targets</div><h2>Choose where to run</h2>
+  <div class="grid three">
+    <div class="card"><h3>Chrome</h3><p>The fastest start: install Chrome and run the web target.</p></div>
+    <div class="card"><h3>Android</h3><p>Use an emulator or a phone with USB debugging. Install Android SDK tools and accept licenses.</p></div>
+    <div class="card"><h3>iOS</h3><p>Requires macOS, Xcode and appropriate iOS configuration.</p></div>
+  </div>
+  <pre style="margin-top:18px"><code>flutter doctor --android-licenses
+flutter devices</code></pre>
+  <p class="explanation"><strong>Pick a target:</strong> Chrome needs no emulator; Android and iOS need their respective SDK setup and a connected device or simulator.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 1</div><h2>Create a Flutter project</h2>
+  <div class="code-layout equal">
+    <div><pre><code>flutter create ai_student_assistant
+cd ai_student_assistant
+flutter run -d chrome</code></pre></div>
+    <div><p><strong>flutter create</strong> generates the starting project and platform folders.</p><p><strong>flutter run</strong> builds and launches the app.</p><div class="note">If using the supplied project, open that folder instead of creating a second project.</div></div>
+  </div>
+  <p class="explanation"><strong>Expected result:</strong> The generated starter app opens in Chrome. Stop the running process before changing launch arguments.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 2</div><h2>Add the project dependencies</h2>
+  <div class="code-layout equal">
+    <div><pre><code>flutter pub add firebase_core
+flutter pub add cloud_firestore
+flutter pub add http
+flutter pub add material_ui
+flutter pub get</code></pre></div>
+    <div><ul><li><strong>firebase_core:</strong> initialize Firebase.</li><li><strong>cloud_firestore:</strong> workshop account data.</li><li><strong>http:</strong> call OpenRouter.</li><li><strong>material_ui:</strong> Material widgets in the supplied project.</li></ul></div>
+  </div>
+  <p>Packages are declared in <code>pubspec.yaml</code>; <code>pub get</code> resolves them.</p>
+  <p class="explanation"><strong>Why packages?</strong> They provide reusable integrations, so the app can call Firestore and HTTP services without implementing those protocols from scratch.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Project map</div><h2>Know where each feature lives</h2>
+  <div class="code-layout equal">
+    <div><pre><code>lib/
+├── main.dart
+├── firebase_config.dart
+├── models/chat_message.dart
+├── screens/auth_screen.dart
+├── screens/chat_screen.dart
+├── services/login_service.dart
+├── services/ai_service.dart
+└── widgets/message_bubble.dart</code></pre></div>
+    <div><p><strong>Model:</strong> data representation.</p><p><strong>Screen / widget:</strong> interface and state.</p><p><strong>Service:</strong> database or API operations.</p><p><strong>main.dart:</strong> initialization and screen selection.</p></div>
+  </div>
+  <p class="explanation"><strong>Follow a feature:</strong> The chat screen creates a message model, displays it in a bubble and calls the AI service for a reply.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 3</div><h2>Start the app</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/main.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+/// Starts the starter app.
+void main() {
+  runApp(const StudentAssistantApp());
+}
+
+/// Root widget for this stage of the workshop.
+class StudentAssistantApp extends StatelessWidget {
+  const StudentAssistantApp({super.key});
+
+  // Builds the current screen.
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: Scaffold(
+        body: Center(child: Text('AI Student Assistant')),
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p><strong>main()</strong> is the Dart entry point.</p><p><strong>runApp()</strong> starts the widget tree with <code>StudentAssistantApp</code>.</p><p><strong>MaterialApp</strong> and <strong>Scaffold</strong> create a simple first screen.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 3:</strong> Replace the entire file. This starter runs without Firebase; we add it at step 14.</p>
+  <p class="explanation"><strong>Checkpoint:</strong> Run the app now and confirm the title appears. Firebase initialization is added in step 14.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 4</div><h2>Create the message model</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/models/chat_message.dart · complete file</div><pre><code>/// Holds one in-memory message and identifies whether the student sent it.
+class ChatMessage {
+  final String text;
+  final bool isUser;
+
+  const ChatMessage({
+    required this.text,
+    required this.isUser,
+  });
+}</code></pre></div>
+    <div><p><strong>text</strong> is the displayed message.</p><p><strong>isUser</strong> determines alignment and styling.</p><div class="note">The current app keeps these objects in memory; it does not persist chat history.</div></div>
+  </div>
+  <p class="file-instruction"><strong>Step 4:</strong> Create this complete file. It is used by the message bubble and chat screen.</p>
+  <p class="explanation"><strong>Example:</strong> A student question uses <code>isUser: true</code>; the assistant's reply uses <code>false</code>. Both use the same model.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 5</div><h2>Create a reusable message bubble</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/widgets/message_bubble.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+
+/// Displays a message with styling based on who sent it.
+class MessageBubble extends StatelessWidget {
+  const MessageBubble({super.key, required this.message});
+
+  final ChatMessage message;
+
+  // Aligns and colors the bubble for the student or assistant.
+  @override
+  Widget build(BuildContext context) {
+    final alignment =
+        message.isUser ? Alignment.centerRight : Alignment.centerLeft;
+    final colors = Theme.of(context).colorScheme;
+    final color = message.isUser
+        ? colors.primaryContainer
+        : colors.surfaceContainerHighest;
+
+    return Align(
+      alignment: alignment,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width &gt; 700 ? 620 : 300,
+        ),
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.only(
+              topLeft: const Radius.circular(18),
+              topRight: const Radius.circular(18),
+              bottomLeft: Radius.circular(message.isUser ? 18 : 4),
+              bottomRight: Radius.circular(message.isUser ? 4 : 18),
+            ),
+          ),
+          child: Text(
+            message.text,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: message.isUser
+                      ? colors.onPrimaryContainer
+                      : colors.onSurfaceVariant,
+                ),
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p><strong>Align</strong> places the student's message on the right and assistant's on the left.</p><p><strong>Theme</strong> supplies consistent colors.</p><p>The project adds padding, rounded corners and width constraints.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 5:</strong> Create this complete file after the message model.</p>
+  <p class="explanation"><strong>Reuse:</strong> One widget renders either kind of message by reading the model, avoiding separate copies of the bubble layout.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 6</div><h2>Display the conversation</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/screens/chat_screen.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+import '../widgets/message_bubble.dart';
+
+/// Displays example messages in a conversation.
+class ChatScreen extends StatelessWidget {
+  const ChatScreen({super.key});
+
+  // Builds the sample message list.
+  @override
+  Widget build(BuildContext context) {
+    const messages = [
+      ChatMessage(text: 'This is an example message.', isUser: false),
+      ChatMessage(text: 'Hello!', isUser: true),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('AI Student Assistant')),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: messages.length,
+        itemBuilder: (context, index) {
+          return MessageBubble(message: messages[index]);
+        },
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p><strong>ListView.builder</strong> creates message rows as needed.</p><p>The two sample messages demonstrate both bubble styles.</p><p>The next step replaces them with student input.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 6:</strong> Create this complete file, then also replace main.dart below. These are sample messages only.</p>
+
+  <details class="file-extra"><summary>Also replace lib/main.dart — complete file</summary>
+    <pre><code>import 'package:material_ui/material_ui.dart';
+
+import 'screens/chat_screen.dart';
+
+/// Starts the starter app.
+void main() {
+  runApp(const StudentAssistantApp());
+}
+
+/// Root widget for this stage of the workshop.
+class StudentAssistantApp extends StatelessWidget {
+  const StudentAssistantApp({super.key});
+
+  // Builds the current screen.
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: ChatScreen(),
+    );
+  }
+}</code></pre>
+  </details>
+  <p class="explanation"><strong>Reading the count:</strong> The list contains one row for each of the two temporary example messages.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 7</div><h2>Accept a question</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/screens/chat_screen.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+import '../widgets/message_bubble.dart';
+
+/// Displays the current conversation and the message composer.
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({super.key});
+
+  @override
+  State&lt;ChatScreen&gt; createState() =&gt; _ChatScreenState();
+}
+
+// Keeps messages in memory until the screen is closed.
+class _ChatScreenState extends State&lt;ChatScreen&gt; {
+  final _controller = TextEditingController();
+  final List&lt;ChatMessage&gt; _messages = [];
+
+  // Releases the input controller when the screen is removed.
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  // Adds the student question to the local conversation.
+  void _sendMessage() {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return;
+
+    setState(() {
+      _messages.add(ChatMessage(text: text, isUser: true));
+    });
+    _controller.clear();
+  }
+
+  // Builds the chat screen with its message list and composer.
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('AI Student Assistant')),
+      body: Column(
+        children: [
+          Expanded(
+            child: _messages.isEmpty
+                ? const Center(child: Text('Ask a study question.'))
+                : ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: _messages.length,
+                    itemBuilder: (context, index) {
+                      return MessageBubble(message: _messages[index]);
+                    },
+                  ),
+          ),
+          SafeArea(
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _controller,
+                    onSubmitted: (_) =&gt; _sendMessage(),
+                    decoration: const InputDecoration(
+                      hintText: 'Ask a study question...',
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: _sendMessage,
+                  icon: const Icon(Icons.send),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p><strong>TextEditingController</strong> reads the student's input.</p><p><strong>onSubmitted</strong> and the send button call the same method.</p><p>The controller is disposed when the screen is removed.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 7:</strong> Replace the entire chat screen. Sending adds a local message only; AI is connected later.</p>
+  <p class="explanation"><strong>Interaction:</strong> Send adds a student bubble locally and rejects empty input. There is no AI reply until step 19.</p>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">Part 3 · Firebase</div><h1>Account flow<br>for the workshop</h1>
+  <p class="lead">We intentionally demonstrate an insecure approach, then identify how to replace it.</p>
+  <p class="explanation"><strong>Boundary:</strong> This section demonstrates reading and writing documents, not a production authentication design. Use invented credentials only.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Firebase and Firestore</div><h2>What does the database do?</h2>
+  <div class="grid three">
+    <div class="card"><h3>Firebase project</h3><p>Groups the backend resources and platform app configurations.</p></div>
+    <div class="card"><h3>Cloud Firestore</h3><p>A document database organized into collections and documents.</p></div>
+    <div class="card"><h3>Workshop usage</h3><p>The <code>students</code> collection contains dummy email/password fields.</p></div>
+  </div>
+  <div class="warning"><strong>Not Firebase Authentication:</strong> the current app queries plaintext credentials and keeps only a local signed-in flag. This is not a secure login system.</div>
+  <p class="explanation"><strong>Database structure:</strong> A collection groups documents; each student document contains named fields that the client reads or writes.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Security checkpoint · Read before continuing</div><h2>Use only disposable test data</h2>
+  <ul>
+    <li>Public Firestore reads can expose every stored password.</li>
+    <li>Public creates let anyone create dummy accounts.</li>
+    <li>Local UI state is not an authenticated identity and protects no backend data.</li>
+    <li>Use an isolated workshop Firebase project and invented credentials only.</li>
+  </ul>
+  <div class="warning"><strong>Challenge:</strong> replace this flow with Firebase Authentication and restrictive database rules before handling real users or data.</div>
+  <p class="explanation"><strong>Why the warning?</strong> Hiding passwords in the interface does not prevent someone with database read access from retrieving them.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 8</div><h2>Configure Firebase for each platform</h2>
+  <div class="grid three">
+    <div class="card"><h3>Web</h3><p>Register a web app; update the web options in <code>lib/firebase_config.dart</code>.</p></div>
+    <div class="card"><h3>Android</h3><p>Register the matching package ID and place <code>google-services.json</code> in <code>android/app/</code>.</p></div>
+    <div class="card"><h3>iOS</h3><p>Register the bundle ID and add <code>GoogleService-Info.plist</code> to the Runner target.</p></div>
+  </div>
+  <div class="note">Use your own Firebase project configuration; do not copy credentials from another team. The project README contains the workshop setup.</div>
+  <details class="file-extra"><summary>Android setup for a newly created project</summary>
+    <p>In <code>android/app/build.gradle.kts</code>, add this line inside the existing <code>plugins</code> block. Use an <code>applicationId</code> matching the app registered in Firebase.</p>
+    <pre><code>id("com.google.gms.google-services") version "4.6.0"</code></pre>
+    <p>In <code>android/app/src/main/AndroidManifest.xml</code>, add this inside <code>&lt;manifest&gt;</code> if it is not already present:</p>
+    <pre><code>&lt;uses-permission android:name="android.permission.INTERNET"/&gt;</code></pre>
+  </details>
+  <p class="explanation"><strong>Why separate files?</strong> Firebase needs to identify the correct registered app on each platform; matching project and app identifiers is essential.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 9</div><h2>Initialize Firebase</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/firebase_config.dart · complete file</div><pre><code>import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
+
+/// Initializes Firebase using web options or the native platform configuration.
+Future&lt;FirebaseApp&gt; initializeFirebase() =&gt; Firebase.initializeApp(
+      options: kIsWeb
+          ? const FirebaseOptions(
+              apiKey: '&lt;web-api-key&gt;',
+              authDomain: '&lt;auth-domain&gt;',
+              projectId: '&lt;project-id&gt;',
+              storageBucket: '&lt;storage-bucket&gt;',
+              messagingSenderId: '&lt;sender-id&gt;',
+              appId: '&lt;web-app-id&gt;',
+            )
+          : null,
+    );</code></pre></div>
+    <div><p><strong>kIsWeb</strong> selects web configuration in the browser.</p><p><strong>Native platforms</strong> use their platform configuration files.</p><p>The supplied app includes additional web options; replace placeholders with your project's values.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 9:</strong> Create this complete file and replace every placeholder with your own Firebase web app values.</p>
+  <p class="explanation"><strong>What happens:</strong> This function selects the appropriate options. Step 14 calls it before Firestore is used.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 10</div><h2>Model the workshop account</h2>
+  <pre><code>Collection: students
+
+Document fields:
+  email:    string
+  password: string  // plaintext — dummy accounts only</code></pre>
+  <div class="grid two" style="margin-top:18px">
+    <div class="card"><h3>Firestore rules</h3><p>The workshop query requires unauthenticated reads; signup requires creates. The README shows isolated-project rules and their risks.</p></div>
+    <div class="card"><h3>Be precise</h3><p>Email matching is case-sensitive. Existing manually created documents need the same field names.</p></div>
+  </div>
+  <details class="file-extra"><summary>Firestore rules for this isolated workshop only</summary>
+    <p class="warning">These rules expose every student document and allow public account creation. Never use real or reused passwords.</p>
+    <p>In the Firebase Console, create a Firestore database and publish these rules in the Rules tab of your disposable project:</p>
+    <pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /students/{studentId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['email', 'password'])
+        &amp;&amp; request.resource.data.keys().hasOnly(['email', 'password'])
+        &amp;&amp; request.resource.data.email is string
+        &amp;&amp; request.resource.data.password is string
+        &amp;&amp; request.resource.data.email == studentId;
+      allow update, delete: if false;
+    }
+  }
+}</code></pre>
+  </details>
+  <p class="explanation"><strong>Example:</strong> A document with the wrong field name will not match the login query. These fields are plaintext and must contain dummy values only.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 11</div><h2>Implement login in a service</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/services/login_service.dart · complete file</div><pre><code>import 'package:cloud_firestore/cloud_firestore.dart';
+
+/// Workshop-only account access; passwords are stored in plaintext.
+class LoginService {
+  LoginService({FirebaseFirestore? firestore})
+      : _firestore = firestore ?? FirebaseFirestore.instance;
+
+  final FirebaseFirestore _firestore;
+
+  /// Checks Firestore for a matching dummy email and password.
+  Future&lt;bool&gt; signIn(String email, String password) async {
+    final result = await _firestore
+        .collection('students')
+        .where('email', isEqualTo: email)
+        .where('password', isEqualTo: password)
+        .limit(1)
+        .get(const GetOptions(source: Source.server));
+    return result.docs.isNotEmpty;
+  }
+
+}</code></pre></div>
+    <div><p>The service returns whether a matching document exists.</p><p><code>Source.server</code> requires an online database check.</p><div class="warning">This query exposes plaintext credentials through publicly readable data. It is an intentionally insecure demonstration.</div></div>
+  </div>
+  <p class="file-instruction"><strong>Step 11:</strong> Create this complete service. Signup is added in the next step; do not connect the account screen yet.</p>
+  <p class="explanation"><strong>Reading the query:</strong> Both field conditions must match; <code>limit(1)</code> avoids retrieving more matches than the boolean result needs.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 12</div><h2>Create a dummy account</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/services/login_service.dart · complete file</div><pre><code>import 'package:cloud_firestore/cloud_firestore.dart';
+
+/// Workshop-only account access; passwords are stored in plaintext.
+class LoginService {
+  LoginService({FirebaseFirestore? firestore})
+      : _firestore = firestore ?? FirebaseFirestore.instance;
+
+  final FirebaseFirestore _firestore;
+
+  /// Checks Firestore for a matching dummy email and password.
+  Future&lt;bool&gt; signIn(String email, String password) async {
+    final result = await _firestore
+        .collection('students')
+        .where('email', isEqualTo: email)
+        .where('password', isEqualTo: password)
+        .limit(1)
+        .get(const GetOptions(source: Source.server));
+    return result.docs.isNotEmpty;
+  }
+
+  /// Creates a dummy account unless the exact email already exists.
+  Future&lt;bool&gt; signUp(String email, String password) async {
+    final students = _firestore.collection('students');
+    final existing = await students
+        .where('email', isEqualTo: email)
+        .limit(1)
+        .get(const GetOptions(source: Source.server));
+    if (existing.docs.isNotEmpty) return false;
+
+    final student = students.doc(email);
+    return _firestore.runTransaction((transaction) async {
+      if ((await transaction.get(student)).exists) return false;
+      transaction.set(student, {'email': email, 'password': password});
+      return true;
+    });
+  }
+}</code></pre></div>
+    <div><p>The first query checks existing accounts, including manually created documents.</p><p>The transaction prevents concurrent signups for the same exact email from overwriting one another.</p><div class="warning">The password remains plaintext. This pattern is for dummy data only.</div></div>
+  </div>
+  <p class="file-instruction"><strong>Step 12:</strong> Replace the entire service with this version, which keeps login and adds signup.</p>
+  <p class="explanation"><strong>Why two checks?</strong> The query finds older documents with other IDs; the transaction checks the email-based ID atomically before creating the new document.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 13</div><h2>Connect the form to the service</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/screens/auth_screen.dart · complete file</div><pre><code>import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../services/login_service.dart';
+
+/// Displays the workshop sign-in and signup form.
+class AuthScreen extends StatefulWidget {
+  const AuthScreen({super.key, required this.onSignIn});
+
+  final VoidCallback onSignIn;
+
+  @override
+  State&lt;AuthScreen&gt; createState() =&gt; _AuthScreenState();
+}
+
+// Tracks form input, loading, and error messages.
+class _AuthScreenState extends State&lt;AuthScreen&gt; {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _loginService = LoginService();
+  bool _isLoading = false;
+  bool _isSigningUp = false;
+  String? _error;
+
+  // Validates input and calls the selected workshop account operation.
+  Future&lt;void&gt; _submit({required bool signUp}) async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    if (email.isEmpty || password.isEmpty) {
+      setState(() =&gt; _error = 'Enter your email and password.');
+      return;
+    }
+    if (signUp &amp;&amp;
+        (email.length &gt; 320 ||
+            !RegExp(r'^[^\s@/]+@[^\s@/]+\.[^\s@/]+$').hasMatch(email))) {
+      setState(() =&gt; _error = 'Enter a valid email address.');
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+      _isSigningUp = signUp;
+      _error = null;
+    });
+    var signedIn = false;
+    String? errorMessage;
+    try {
+      signedIn = signUp
+          ? await _loginService.signUp(email, password)
+          : await _loginService.signIn(email, password);
+      if (!signedIn) {
+        errorMessage = signUp
+            ? 'An account with this email already exists.'
+            : 'Invalid email or password.';
+      }
+    } on FirebaseException catch (error) {
+      errorMessage = '${signUp ? 'Signup' : 'Login'} failed (${error.code}): '
+          '${error.message ?? 'Check your Firebase configuration.'}';
+    } catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, stack: stackTrace),
+      );
+      errorMessage = 'Unexpected error. Check the app logs.';
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _isLoading = false;
+      _error = errorMessage;
+    });
+    if (signedIn) widget.onSignIn();
+  }
+
+  // Releases the text controllers when the screen is removed.
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  // Builds the form and displays the current loading or error state.
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Card(
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Icon(Icons.school_rounded, size: 52),
+                    const SizedBox(height: 12),
+                    Text(
+                      'AI Student Assistant',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 24),
+                    TextField(
+                      controller: _emailController,
+                      decoration: const InputDecoration(
+                        labelText: 'Email',
+                        prefixIcon: Icon(Icons.email_outlined),
+                      ),
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _passwordController,
+                      decoration: const InputDecoration(
+                        labelText: 'Password',
+                        prefixIcon: Icon(Icons.lock_outline),
+                      ),
+                      obscureText: true,
+                    ),
+                    if (_error != null) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        _error!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    FilledButton(
+                      onPressed:
+                          _isLoading ? null : () =&gt; _submit(signUp: false),
+                      child: _isLoading &amp;&amp; !_isSigningUp
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Sign in'),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(
+                      onPressed:
+                          _isLoading ? null : () =&gt; _submit(signUp: true),
+                      child: _isLoading &amp;&amp; _isSigningUp
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Create account'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p><strong>Controllers</strong> read the two fields.</p><p><strong>Validation</strong> stops empty or invalid signup input.</p><p><strong>Loading and error states</strong> in the full code prevent duplicate actions and show failures.</p><p><strong>onSignIn</strong> switches the local UI to chat.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 13:</strong> Create this complete screen after adding both service methods. Navigation is connected in the next step.</p>
+  <p class="explanation"><strong>Flow:</strong> Read and validate input, await the selected service method, then change screens only when it reports success.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 14</div><h2>Switch screens using state</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/main.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import 'firebase_config.dart';
+import 'screens/auth_screen.dart';
+import 'screens/chat_screen.dart';
+
+/// Initializes Firebase before displaying the app.
+Future&lt;void&gt; main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initializeFirebase();
+  runApp(const StudentAssistantApp());
+}
+
+/// Root widget that switches between the account and chat screens.
+class StudentAssistantApp extends StatefulWidget {
+  const StudentAssistantApp({super.key});
+
+  @override
+  State&lt;StudentAssistantApp&gt; createState() =&gt; _StudentAssistantAppState();
+}
+
+// Holds the local sign-in state; this is not a Firebase session.
+class _StudentAssistantAppState extends State&lt;StudentAssistantApp&gt; {
+  bool _signedIn = false;
+
+  // Builds the themed app and selects the screen for the current state.
+  @override
+  Widget build(BuildContext context) {
+    final darkColors = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF8C7BFF),
+      brightness: Brightness.dark,
+    );
+
+    return MaterialApp(
+      title: 'AI Student Assistant',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: darkColors,
+        scaffoldBackgroundColor: const Color(0xFF10111B),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: darkColors.surfaceContainerHighest,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: BorderSide.none,
+          ),
+        ),
+      ),
+      home: _signedIn
+          ? ChatScreen(onSignOut: () =&gt; setState(() =&gt; _signedIn = false))
+          : AuthScreen(onSignIn: () =&gt; setState(() =&gt; _signedIn = true)),
+    );
+  }
+}</code></pre></div>
+    <div><p><strong>false:</strong> show the account screen.</p><p><strong>true:</strong> show the chat screen.</p><p>Signing out discards the in-memory chat; restarting requires signing in again.</p><div class="note">This boolean is a UI state, not a secure Firebase session.</div></div>
+  </div>
+  <p class="file-instruction"><strong>Step 14:</strong> Replace main.dart and also replace the temporary chat screen below. Run the Day 1 checkpoint after both files are in place.</p>
+
+  <details class="file-extra"><summary>Also replace lib/screens/chat_screen.dart — complete file</summary>
+    <pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+import '../widgets/message_bubble.dart';
+
+/// Displays the current conversation and the message composer.
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({super.key, required this.onSignOut});
+
+  final VoidCallback onSignOut;
+
+  @override
+  State&lt;ChatScreen&gt; createState() =&gt; _ChatScreenState();
+}
+
+// Keeps messages in memory until the screen is closed.
+class _ChatScreenState extends State&lt;ChatScreen&gt; {
+  final _controller = TextEditingController();
+  final List&lt;ChatMessage&gt; _messages = [];
+
+  // Releases the input controller when the screen is removed.
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  // Adds the student question to the local conversation.
+  void _sendMessage() {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return;
+
+    setState(() {
+      _messages.add(ChatMessage(text: text, isUser: true));
+    });
+    _controller.clear();
+  }
+
+  // Builds the chat screen with its message list and composer.
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('AI Student Assistant'),
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: widget.onSignOut,
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: _messages.isEmpty
+                ? const Center(child: Text('Ask a study question.'))
+                : ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: _messages.length,
+                    itemBuilder: (context, index) {
+                      return MessageBubble(message: _messages[index]);
+                    },
+                  ),
+          ),
+          SafeArea(
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _controller,
+                    onSubmitted: (_) =&gt; _sendMessage(),
+                    decoration: const InputDecoration(
+                      hintText: 'Ask a study question...',
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: _sendMessage,
+                  icon: const Icon(Icons.send),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+  </details>
+  <p class="explanation"><strong>Callbacks:</strong> Each screen notifies the parent of sign-in or sign-out; the parent updates the boolean and rebuilds the selected screen.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Day 1 checkpoint</div><h2>Pause and verify</h2>
+  <div class="grid three">
+    <div class="card"><h3>1 · Start</h3><p>Firebase initializes and the account screen appears.</p></div>
+    <div class="card"><h3>2 · Sign up / in</h3><p>Use a dummy account; verify errors are understandable.</p></div>
+    <div class="card"><h3>3 · Chat shell</h3><p>See the empty state, composer and sign-out action. Messages are local only; AI replies come on Day 2.</p></div>
+  </div>
+  <div class="note">Do not expect chat history after sign-out or restart in this version.</div>
+  <p class="explanation"><strong>Purpose:</strong> Verify startup and the workshop account flow before adding AI; this makes later failures easier to isolate.</p>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">Part 4 · Generative AI</div><h1>Give the assistant<br>a useful response</h1>
+  <p class="lead">From a student's question to an API request, model response and visible bubble.</p>
+  <p class="explanation"><strong>Next step:</strong> The UI delegates the network request to a service, then updates its state when the response arrives or an error occurs.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Generative AI</div><h2>How does a chat assistant respond?</h2>
+  <div class="flow"><span>System instruction</span><b>+</b><span>Recent context</span><b>+</b><span>Student question</span><b>→</b><span>Model response</span></div>
+  <div class="grid three" style="margin-top:24px">
+    <div class="card"><h3>Prompt</h3><p>Text that tells the model the task and desired behavior.</p></div>
+    <div class="card"><h3>Context</h3><p>Earlier messages help interpret follow-up questions.</p></div>
+    <div class="card"><h3>Model</h3><p>Generates an answer; output can be incorrect and should be checked.</p></div>
+  </div>
+  <p class="explanation"><strong>Example:</strong> After asking about photosynthesis, a follow-up such as “Explain it more simply” is clearer when the earlier exchange is included.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · API architecture</div><h2>Follow one request</h2>
+  <div class="flow"><span>Flutter UI</span><b>→</b><span>AI service</span><b>→</b><span>OpenRouter</span><b>→</b><span>Free model</span><b>→</b><span>Reply bubble</span></div>
+  <p style="margin-top:24px">OpenRouter exposes an HTTP API. The project uses <code>openrouter/free</code>, which selects an available free model.</p>
+  <div class="warning">Free models can be rate-limited or unavailable. Model responses may vary between requests.</div>
+  <p><a href="https://openrouter.ai/docs/guides/routing/routers/free-router">OpenRouter free models router</a></p>
+  <p class="explanation"><strong>Request and response:</strong> The service sends the conversation as JSON and reads the returned text; the UI then adds that text to the chat.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 15</div><h2>Configure the API key</h2>
+  <div class="code-layout equal">
+    <div><div class="label">macOS / Windows PowerShell · one line</div><pre><code>flutter run -d chrome --dart-define=OPENROUTER_API_KEY=your_key_here</code></pre>
+    <div class="label" style="margin-top:18px">Preview: read the key in the service added at step 17</div><pre><code>const apiKey =
+    String.fromEnvironment('OPENROUTER_API_KEY');</code></pre></div>
+    <div><p>Replace the placeholder locally and <strong>restart</strong> the app after changing a compile-time define.</p><p>The default router is <code>openrouter/free</code>; an <code>AI_MODEL</code> override can select a paid model.</p><div class="warning">A client-side key can be extracted, including from web builds. Use a protected backend for production; do not commit keys.</div></div>
+  </div>
+  <p class="explanation"><strong>How it works:</strong> Flutter embeds the supplied value at build time, and <code>String.fromEnvironment</code> reads it in the app. It is not secret storage.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 16</div><h2>Construct the conversation</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/services/ai_service.dart · complete file</div><pre><code>/// Builds the conversation that will be sent to an AI service.
+class AiService {
+  /// Combines the instruction, earlier context, and current question.
+  List&lt;Map&lt;String, String&gt;&gt; buildMessages(
+    String message, {
+    List&lt;Map&lt;String, String&gt;&gt;? context,
+  }) {
+    return [
+      const {
+        'role': 'system',
+        'content': 'You are a helpful, encouraging AI student assistant. '
+            'Explain concepts clearly, give examples, and keep answers concise.',
+      },
+      ...?context,
+      {'role': 'user', 'content': message},
+    ];
+  }
+}</code></pre></div>
+    <div><p><strong>system</strong> sets the assistant's role.</p><p><strong>context</strong> optionally contains earlier user and assistant messages.</p><p><strong>user</strong> contains the current question.</p><p>The next step moves this construction into the complete request method.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 16:</strong> Create this complete intermediate file. It builds messages but is not called yet; the next step replaces it with the network service.</p>
+  <p class="explanation"><strong>Reading Dart:</strong> <code>...?context</code> inserts earlier messages when the list is not null; the current question is added last.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 17</div><h2>Send the HTTP request</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/services/ai_service.dart · complete file</div><pre><code>import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+/// Sends the conversation to OpenRouter and reads the assistant's reply.
+class AiService {
+  AiService({
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  final http.Client _client;
+
+  static const String _openRouterUrl =
+      'https://openrouter.ai/api/v1/chat/completions';
+
+  /// Sends a question with optional context and validates the response.
+  Future&lt;String&gt; sendMessage(
+    String message, {
+    List&lt;Map&lt;String, String&gt;&gt;? context,
+  }) async {
+    const apiKey = String.fromEnvironment('OPENROUTER_API_KEY');
+    if (apiKey.isEmpty) {
+      throw const AiException(
+        'Add OPENROUTER_API_KEY using --dart-define, or configure your provider.',
+      );
+    }
+
+    final messages = &lt;Map&lt;String, String&gt;&gt;[
+      const {
+        'role': 'system',
+        'content':
+            'You are a helpful, encouraging AI student assistant. Explain concepts clearly, give examples, and keep answers concise.'
+      },
+      ...?context,
+      {'role': 'user', 'content': message},
+    ];
+
+    final response = await _client.post(
+      Uri.parse(_openRouterUrl),
+      headers: {
+        'Authorization': 'Bearer $apiKey',
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'http://localhost',
+        'X-Title': 'AI Student Assistant',
+      },
+      body: jsonEncode({
+        'model': const String.fromEnvironment(
+          'AI_MODEL',
+          defaultValue: 'openrouter/free',
+        ),
+        'messages': messages,
+        'temperature': 0.7,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw AiException(
+        'AI request failed (${response.statusCode}). ${response.body}',
+      );
+    }
+
+    final json = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+    final choices = json['choices'] as List&lt;dynamic&gt;?;
+    if (choices == null || choices.isEmpty) {
+      throw const AiException('The AI returned no response.');
+    }
+
+    final content =
+        (choices.first['message'] as Map&lt;String, dynamic&gt;)['content'];
+    final text = content?.toString().trim();
+    if (text == null || text.isEmpty) {
+      throw const AiException('The AI returned an empty response.');
+    }
+    return text;
+  }
+}
+
+/// Describes an AI request failure that can be shown to the student.
+class AiException implements Exception {
+  const AiException(this.message);
+
+  final String message;
+
+  @override
+  String toString() =&gt; message;
+}</code></pre></div>
+    <div><p><strong>POST</strong> sends JSON to OpenRouter.</p><p><strong>Authorization</strong> identifies the API key.</p><p><strong>model</strong> selects the free router by default.</p><p><strong>temperature</strong> influences response variability.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 17:</strong> Replace the entire AI service. This complete version also includes the validation explained on the next slide.</p>
+  <p class="explanation"><strong>Request parts:</strong> Headers describe authorization and content type; the JSON body contains the selected model, conversation and generation setting.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 18</div><h2>Parse and validate the response</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/services/ai_service.dart · complete file</div><pre><code>import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+/// Sends the conversation to OpenRouter and reads the assistant's reply.
+class AiService {
+  AiService({
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  final http.Client _client;
+
+  static const String _openRouterUrl =
+      'https://openrouter.ai/api/v1/chat/completions';
+
+  /// Sends a question with optional context and validates the response.
+  Future&lt;String&gt; sendMessage(
+    String message, {
+    List&lt;Map&lt;String, String&gt;&gt;? context,
+  }) async {
+    const apiKey = String.fromEnvironment('OPENROUTER_API_KEY');
+    if (apiKey.isEmpty) {
+      throw const AiException(
+        'Add OPENROUTER_API_KEY using --dart-define, or configure your provider.',
+      );
+    }
+
+    final messages = &lt;Map&lt;String, String&gt;&gt;[
+      const {
+        'role': 'system',
+        'content':
+            'You are a helpful, encouraging AI student assistant. Explain concepts clearly, give examples, and keep answers concise.'
+      },
+      ...?context,
+      {'role': 'user', 'content': message},
+    ];
+
+    final response = await _client.post(
+      Uri.parse(_openRouterUrl),
+      headers: {
+        'Authorization': 'Bearer $apiKey',
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'http://localhost',
+        'X-Title': 'AI Student Assistant',
+      },
+      body: jsonEncode({
+        'model': const String.fromEnvironment(
+          'AI_MODEL',
+          defaultValue: 'openrouter/free',
+        ),
+        'messages': messages,
+        'temperature': 0.7,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw AiException(
+        'AI request failed (${response.statusCode}). ${response.body}',
+      );
+    }
+
+    final json = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+    final choices = json['choices'] as List&lt;dynamic&gt;?;
+    if (choices == null || choices.isEmpty) {
+      throw const AiException('The AI returned no response.');
+    }
+
+    final content =
+        (choices.first['message'] as Map&lt;String, dynamic&gt;)['content'];
+    final text = content?.toString().trim();
+    if (text == null || text.isEmpty) {
+      throw const AiException('The AI returned an empty response.');
+    }
+    return text;
+  }
+}
+
+/// Describes an AI request failure that can be shown to the student.
+class AiException implements Exception {
+  const AiException(this.message);
+
+  final String message;
+
+  @override
+  String toString() =&gt; message;
+}</code></pre></div>
+    <div><p>Check the HTTP status before interpreting the JSON.</p><p>Validate that a choice exists and contains non-empty text.</p><p>The full service throws a readable <code>AiException</code> for empty output.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 18:</strong> No file change: review the complete AI service from step 17, focusing on its response checks.</p>
+  <p class="explanation"><strong>Why validate?</strong> An HTTP failure or empty response is not a usable answer. The screen can report the failure instead of displaying a blank bubble.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 19</div><h2>Send the message and show the reply</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/screens/chat_screen.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+import '../services/ai_service.dart';
+import '../widgets/message_bubble.dart';
+
+/// Displays the current conversation and the message composer.
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({
+    super.key,
+    required this.onSignOut,
+  });
+
+  final VoidCallback onSignOut;
+
+  @override
+  State&lt;ChatScreen&gt; createState() =&gt; _ChatScreenState();
+}
+
+// Keeps messages and request state in memory until the screen is closed.
+class _ChatScreenState extends State&lt;ChatScreen&gt; {
+  final _controller = TextEditingController();
+  final _scrollController = ScrollController();
+  final _aiService = AiService();
+  final List&lt;ChatMessage&gt; _messages = [];
+  bool _isLoading = false;
+
+  // Releases the input and scroll controllers when the screen is removed.
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  // Sends the question and displays the reply or an error.
+  Future&lt;void&gt; _sendMessage() async {
+    final text = _controller.text.trim();
+    if (text.isEmpty || _isLoading) return;
+
+    _controller.clear();
+    final userMessage = ChatMessage(
+      text: text,
+      isUser: true,
+    );
+
+    setState(() {
+      _isLoading = true;
+      _messages.add(userMessage);
+    });
+    _scrollToBottom();
+
+    try {
+      final reply = await _aiService.sendMessage(text);
+      final assistantMessage = ChatMessage(
+        text: reply,
+        isUser: false,
+      );
+
+      if (mounted) setState(() =&gt; _messages.add(assistantMessage));
+    } on AiException catch (error) {
+      await _showError(error.message);
+    } catch (_) {
+      await _showError('Could not reach the AI. Check your connection.');
+    } finally {
+      if (mounted) setState(() =&gt; _isLoading = false);
+      _scrollToBottom();
+    }
+  }
+
+  // Shows a request error when the screen is still visible.
+  Future&lt;void&gt; _showError(String message) async {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  // Scrolls to the newest message after the updated list is laid out.
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  // Builds the chat screen with its message list and composer.
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.school_rounded),
+            SizedBox(width: 8),
+            Text('AI Student Assistant'),
+          ],
+        ),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: widget.onSignOut,
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              Expanded(child: _buildMessages()),
+              _buildComposer(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Displays messages, an empty state, or an extra loading indicator.
+  Widget _buildMessages() {
+    if (_messages.isEmpty) return _emptyState();
+    return ListView.builder(
+      controller: _scrollController,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      itemCount: _messages.length + (_isLoading ? 1 : 0),
+      itemBuilder: (context, index) {
+        if (index == _messages.length) {
+          return const Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 3),
+              ),
+            ),
+          );
+        }
+        return MessageBubble(message: _messages[index]);
+      },
+    );
+  }
+
+  // Suggests what the student can ask before any messages are sent.
+  Widget _emptyState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.chat_bubble_outline_rounded,
+              size: 64,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'How can I help you learn today?',
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Ask me to explain a concept, solve a problem, or make a study plan.',
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Builds the text input and send button.
+  Widget _buildComposer() {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                minLines: 1,
+                maxLines: 5,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) =&gt; _sendMessage(),
+                decoration: const InputDecoration(
+                  hintText: 'Ask a study question...',
+                  prefixIcon: Icon(Icons.edit_outlined),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SizedBox(
+              height: 52,
+              width: 52,
+              child: FilledButton(
+                onPressed: _isLoading ? null : _sendMessage,
+                style: FilledButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                child: const Icon(Icons.send_rounded),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p>Display the student message first, then wait for the service.</p><p>Add the assistant reply to the in-memory list.</p><p><code>mounted</code> avoids updating a screen that has been removed.</p><p>The full method also catches errors and scrolls the conversation.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 19:</strong> Replace the entire chat screen. This version sends the current question without previous context; the next step adds context.</p>
+  <p class="explanation"><strong>State sequence:</strong> Add the question and show loading, await the reply, then stop loading even if the request fails.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 20</div><h2>Keep context small</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/screens/chat_screen.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+import '../services/ai_service.dart';
+import '../widgets/message_bubble.dart';
+
+/// Displays the current conversation and the message composer.
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({
+    super.key,
+    required this.onSignOut,
+  });
+
+  final VoidCallback onSignOut;
+
+  @override
+  State&lt;ChatScreen&gt; createState() =&gt; _ChatScreenState();
+}
+
+// Keeps messages and request state in memory until the screen is closed.
+class _ChatScreenState extends State&lt;ChatScreen&gt; {
+  final _controller = TextEditingController();
+  final _scrollController = ScrollController();
+  final _aiService = AiService();
+  final List&lt;ChatMessage&gt; _messages = [];
+  bool _isLoading = false;
+
+  // Releases the input and scroll controllers when the screen is removed.
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  // Sends the question with recent context and displays the reply or an error.
+  Future&lt;void&gt; _sendMessage() async {
+    final text = _controller.text.trim();
+    if (text.isEmpty || _isLoading) return;
+
+    final recent = _messages.skip(
+      _messages.length &gt; 6 ? _messages.length - 6 : 0,
+    );
+    final context = [
+      for (final message in recent)
+        {
+          'role': message.isUser ? 'user' : 'assistant',
+          'content': message.text,
+        },
+    ];
+
+    _controller.clear();
+    final userMessage = ChatMessage(
+      text: text,
+      isUser: true,
+    );
+
+    setState(() {
+      _isLoading = true;
+      _messages.add(userMessage);
+    });
+    _scrollToBottom();
+
+    try {
+      final reply = await _aiService.sendMessage(text, context: context);
+      final assistantMessage = ChatMessage(
+        text: reply,
+        isUser: false,
+      );
+
+      if (mounted) setState(() =&gt; _messages.add(assistantMessage));
+    } on AiException catch (error) {
+      await _showError(error.message);
+    } catch (_) {
+      await _showError('Could not reach the AI. Check your connection.');
+    } finally {
+      if (mounted) setState(() =&gt; _isLoading = false);
+      _scrollToBottom();
+    }
+  }
+
+  // Shows a request error when the screen is still visible.
+  Future&lt;void&gt; _showError(String message) async {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  // Scrolls to the newest message after the updated list is laid out.
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  // Builds the chat screen with its message list and composer.
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.school_rounded),
+            SizedBox(width: 8),
+            Text('AI Student Assistant'),
+          ],
+        ),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: widget.onSignOut,
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              Expanded(child: _buildMessages()),
+              _buildComposer(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Displays messages, an empty state, or an extra loading indicator.
+  Widget _buildMessages() {
+    if (_messages.isEmpty) return _emptyState();
+    return ListView.builder(
+      controller: _scrollController,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      itemCount: _messages.length + (_isLoading ? 1 : 0),
+      itemBuilder: (context, index) {
+        if (index == _messages.length) {
+          return const Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 3),
+              ),
+            ),
+          );
+        }
+        return MessageBubble(message: _messages[index]);
+      },
+    );
+  }
+
+  // Suggests what the student can ask before any messages are sent.
+  Widget _emptyState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.chat_bubble_outline_rounded,
+              size: 64,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'How can I help you learn today?',
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Ask me to explain a concept, solve a problem, or make a study plan.',
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Builds the text input and send button.
+  Widget _buildComposer() {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                minLines: 1,
+                maxLines: 5,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) =&gt; _sendMessage(),
+                decoration: const InputDecoration(
+                  hintText: 'Ask a study question...',
+                  prefixIcon: Icon(Icons.edit_outlined),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SizedBox(
+              height: 52,
+              width: 52,
+              child: FilledButton(
+                onPressed: _isLoading ? null : _sendMessage,
+                style: FilledButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                child: const Icon(Icons.send_rounded),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p>The app sends up to six earlier messages as context before the new question.</p><p>Limiting context helps control request size and cost.</p><p>Context is in memory only; it disappears when the chat closes.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 20:</strong> Replace the entire chat screen to send up to six earlier messages. This is the final project version.</p>
+  <p class="explanation"><strong>Reading <code>skip</code>:</strong> When there are more than six earlier messages, it skips the oldest ones; otherwise it keeps them all.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Concept · Robust UI</div><h2>Design for more than success</h2>
+  <div class="grid four">
+    <div class="card"><h3>Empty</h3><p>Suggest a first question.</p></div>
+    <div class="card"><h3>Loading</h3><p>Show progress and disable duplicate sends.</p></div>
+    <div class="card"><h3>Error</h3><p>Show a useful message and allow retry.</p></div>
+    <div class="card"><h3>Success</h3><p>Render the response as an assistant bubble.</p></div>
+  </div>
+  <div class="note">Try an invalid API key or a disconnected network during the instructor demonstration. Do not share real keys.</div>
+  <p class="explanation"><strong>Why four states?</strong> The user needs a clear next step before a request, feedback during it, and an understandable result afterward.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 21</div><h2>Make the layout responsive</h2>
+  <div class="code-layout equal">
+    <div><div class="label">lib/screens/chat_screen.dart · complete file</div><pre><code>import 'package:material_ui/material_ui.dart';
+
+import '../models/chat_message.dart';
+import '../services/ai_service.dart';
+import '../widgets/message_bubble.dart';
+
+/// Displays the current conversation and the message composer.
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({
+    super.key,
+    required this.onSignOut,
+  });
+
+  final VoidCallback onSignOut;
+
+  @override
+  State&lt;ChatScreen&gt; createState() =&gt; _ChatScreenState();
+}
+
+// Keeps messages and request state in memory until the screen is closed.
+class _ChatScreenState extends State&lt;ChatScreen&gt; {
+  final _controller = TextEditingController();
+  final _scrollController = ScrollController();
+  final _aiService = AiService();
+  final List&lt;ChatMessage&gt; _messages = [];
+  bool _isLoading = false;
+
+  // Releases the input and scroll controllers when the screen is removed.
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  // Sends the question with recent context and displays the reply or an error.
+  Future&lt;void&gt; _sendMessage() async {
+    final text = _controller.text.trim();
+    if (text.isEmpty || _isLoading) return;
+
+    final recent = _messages.skip(
+      _messages.length &gt; 6 ? _messages.length - 6 : 0,
+    );
+    final context = [
+      for (final message in recent)
+        {
+          'role': message.isUser ? 'user' : 'assistant',
+          'content': message.text,
+        },
+    ];
+
+    _controller.clear();
+    final userMessage = ChatMessage(
+      text: text,
+      isUser: true,
+    );
+
+    setState(() {
+      _isLoading = true;
+      _messages.add(userMessage);
+    });
+    _scrollToBottom();
+
+    try {
+      final reply = await _aiService.sendMessage(text, context: context);
+      final assistantMessage = ChatMessage(
+        text: reply,
+        isUser: false,
+      );
+
+      if (mounted) setState(() =&gt; _messages.add(assistantMessage));
+    } on AiException catch (error) {
+      await _showError(error.message);
+    } catch (_) {
+      await _showError('Could not reach the AI. Check your connection.');
+    } finally {
+      if (mounted) setState(() =&gt; _isLoading = false);
+      _scrollToBottom();
+    }
+  }
+
+  // Shows a request error when the screen is still visible.
+  Future&lt;void&gt; _showError(String message) async {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  // Scrolls to the newest message after the updated list is laid out.
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  // Builds the chat screen with its message list and composer.
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.school_rounded),
+            SizedBox(width: 8),
+            Text('AI Student Assistant'),
+          ],
+        ),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: widget.onSignOut,
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              Expanded(child: _buildMessages()),
+              _buildComposer(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Displays messages, an empty state, or an extra loading indicator.
+  Widget _buildMessages() {
+    if (_messages.isEmpty) return _emptyState();
+    return ListView.builder(
+      controller: _scrollController,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      itemCount: _messages.length + (_isLoading ? 1 : 0),
+      itemBuilder: (context, index) {
+        if (index == _messages.length) {
+          return const Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 3),
+              ),
+            ),
+          );
+        }
+        return MessageBubble(message: _messages[index]);
+      },
+    );
+  }
+
+  // Suggests what the student can ask before any messages are sent.
+  Widget _emptyState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.chat_bubble_outline_rounded,
+              size: 64,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'How can I help you learn today?',
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Ask me to explain a concept, solve a problem, or make a study plan.',
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Builds the text input and send button.
+  Widget _buildComposer() {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                minLines: 1,
+                maxLines: 5,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) =&gt; _sendMessage(),
+                decoration: const InputDecoration(
+                  hintText: 'Ask a study question...',
+                  prefixIcon: Icon(Icons.edit_outlined),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SizedBox(
+              height: 52,
+              width: 52,
+              child: FilledButton(
+                onPressed: _isLoading ? null : _sendMessage,
+                style: FilledButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                child: const Icon(Icons.send_rounded),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div>
+    <div><p>The chat fills a narrow screen and remains readable on a wide screen.</p><p>Message bubbles also use <code>MediaQuery</code> to limit their width.</p><p>Check keyboard overlap, scrolling and touch targets on a phone.</p></div>
+  </div>
+  <p class="file-instruction"><strong>Step 21:</strong> No file change: review the complete chat screen from step 20, focusing on the layout and width constraints.</p>
+  <p class="explanation"><strong>Layout behavior:</strong> <code>ConstrainedBox</code> caps the chat width, while <code>Expanded</code> gives the message list the remaining vertical space.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Implementation · Step 22</div><h2>Run and verify the whole flow</h2>
+  <pre><code># Web — use a locally supplied workshop key
+flutter run -d chrome --dart-define=OPENROUTER_API_KEY=your_key_here
+
+# Select a connected mobile device
+flutter devices
+flutter run --dart-define=OPENROUTER_API_KEY=your_key_here</code></pre>
+  <div class="grid two" style="margin-top:18px">
+    <div class="card"><h3>Functional check</h3><p>Create a dummy account, sign in, send a question, see a reply, sign out and verify messages are cleared.</p></div>
+    <div class="card"><h3>Platform check</h3><p>Check Chrome and a mobile device; verify layout, scrolling, loading and error feedback.</p></div>
+  </div>
+  <p class="explanation"><strong>What to observe:</strong> Verify both successful replies and a failure path, and confirm that signing out removes the current in-memory conversation.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Troubleshooting</div><h2>Work from the symptom outward</h2>
+  <div class="grid two">
+    <div class="card"><h3>Firebase initialization fails</h3><p>Check platform configuration and restart. Confirm the Android package or web app belongs to the intended project.</p></div>
+    <div class="card"><h3>Login / signup fails</h3><p>Check dummy account fields, case, rules and network. Rules may deny the request; Firestore may request an index.</p></div>
+    <div class="card"><h3>AI request fails</h3><p>Check the key, model availability, rate limits and connection. Restart after changing <code>--dart-define</code>.</p></div>
+    <div class="card"><h3>No device appears</h3><p>Run <code>flutter doctor</code> and <code>flutter devices</code>; start an emulator or use Chrome.</p></div>
+  </div>
+  <p class="explanation"><strong>Debugging approach:</strong> Identify which layer failed first—device, Firebase, account query or AI request—then inspect that layer's error and configuration.</p>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">Final 30 minutes · Challenge briefing</div><h1>Build today.<br>Improve this week.</h1>
+  <p class="lead">Choose or receive an enhancement, build it over one week, and showcase it to the judges.</p>
+  <p class="explanation"><strong>Goal:</strong> Apply the workshop concepts independently and be ready to explain what changed, why it helps and how you verified it.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">One-week challenge</div><h2>Pick a meaningful improvement</h2>
+  <div class="grid three">
+    <div class="card"><h3>Security first</h3><p>Replace the plaintext Firestore login with Firebase Authentication; secure backend rules.</p></div>
+    <div class="card"><h3>Conversation experience</h3><p>Multiple chats, persistent history, clear/delete, timestamps or better empty states.</p></div>
+    <div class="card"><h3>Personalization</h3><p>Theme toggle, role selection, stronger prompts or responsive web enhancements.</p></div>
+  </div>
+  <div class="warning">Do not add real credentials or real user data to the existing workshop login.</div>
+  <p class="explanation"><strong>Choose a scope:</strong> Pick one improvement you can demonstrate well. Persistent history needs secure identity and data rules before real-user use.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Challenge · Suggested judging criteria</div><h2>Explain and demonstrate your work</h2>
+  <div class="grid four">
+    <div class="card"><h3>Functionality</h3><p>Does the improvement work?</p></div>
+    <div class="card"><h3>User experience</h3><p>Is it clear and usable?</p></div>
+    <div class="card"><h3>Code quality</h3><p>Is the design understandable?</p></div>
+    <div class="card"><h3>Security</h3><p>Are data and keys handled responsibly?</p></div>
+  </div>
+  <p>Suggested criteria for the organizer to confirm with judges; students have one week to implement their feature.</p>
+  <p class="explanation"><strong>Demonstration:</strong> Show the problem, walk through the improvement, explain a key design choice and describe how you checked it.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">References</div><h2>Continue learning</h2>
+  <ul>
+    <li><a href="https://developers.googleblog.com/en/flutter-10-googles-portable-ui-toolkit/">Flutter 1.0 announcement and history</a></li>
+    <li><a href="https://docs.flutter.dev/resources/architectural-overview">Flutter architectural overview</a> and <a href="https://docs.flutter.dev/flutter-for/declarative">declarative UI</a></li>
+    <li><a href="https://docs.flutter.dev/install">Flutter installation</a> and <a href="https://firebase.google.com/docs/flutter/setup">Firebase for Flutter</a></li>
+    <li><a href="https://openrouter.ai/docs/guides/routing/routers/free-router">OpenRouter free models router</a></li>
+  </ul>
+  <p>Project-specific setup, rules and caveats are in <a href="README.md">README.md</a>. Implementation slides show complete, progressive files; replace the named file at each step unless the slide says to review it.</p>
+  <p class="explanation"><strong>Where to look:</strong> Use the official documentation for platform setup and framework concepts; use the project README for this workshop's specific configuration.</p>
+</section>
+
+<section class="slide hero">
+  <div class="eyebrow">Workshop complete</div><h1>Happy building!</h1>
+  <p class="lead">Ask questions. Experiment carefully. Improve the assistant. Share what you learned.</p>
+  <div class="note">Remember: Firebase Authentication and secure backend rules are essential before real-world use.</div>
+  <p class="explanation"><strong>Next action:</strong> Choose an improvement, break it into small steps and share both the result and what you learned.</p>
+</section>
+
+</main>
+<div class="progress" id="progress"></div>
+<footer class="footer">
+  <span class="hint">Flutter × Firebase × AI · ← / → or click to advance</span>
+  <nav class="nav" aria-label="Presentation navigation">
+    <button id="previous" type="button" aria-label="Previous slide">← Previous</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="Next slide">Next →</button>
+  </nav>
+</footer>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let current = 0;
+
+  function show(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    slides[current].scrollTop = 0;
+    window.scrollTo(0, 0);
+    document.getElementById('count').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('progress').style.width = `${(current + 1) / slides.length * 100}%`;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  document.addEventListener('keydown', event => {
+    if (event.target.closest('button, a, summary, pre') && [' ', 'Enter'].includes(event.key)) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(event.key)) {
+      event.preventDefault();
+      show(current + 1);
+    } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(event.key)) {
+      event.preventDefault();
+      show(current - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      show(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      show(slides.length - 1);
+    }
+  });
+  document.getElementById('deck').addEventListener('click', event => {
+    if (!event.target.closest('pre, a, button, details') && !window.getSelection().toString()) show(current + 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
