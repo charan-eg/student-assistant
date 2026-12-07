@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Student Assistant - One-Week Challenges</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243a;--muted:#526079;--purple:#6644c0;--line:#e1e6f0}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f6fb;color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+    main{max-width:1100px;margin:auto;padding:48px 24px 64px}
+    header{margin-bottom:32px}
+    .eyebrow{color:var(--purple);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.03em;margin:.25em 0}
+    header p{color:var(--muted);font-size:1.15rem;max-width:700px}
+    .challenges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .challenge{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 26px #17243a08;break-inside:avoid}
+    .number{display:inline-block;color:var(--purple);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h2{font-size:1.3rem;line-height:1.25;margin:.3em 0 .5em}
+    h3{font-size:.9rem;margin:1.1em 0 .3em}
+    p{margin:.5em 0;color:var(--muted)}
+    ul{padding-left:1.2em;margin:.3em 0}
+    li{margin:.35em 0}
+    .note{padding:12px 14px;background:#fff1cf;border-left:4px solid #bc8015;border-radius:8px;color:var(--ink);font-size:.9rem}
+    @media(max-width:700px){main{padding:32px 16px 48px}.challenges{grid-template-columns:1fr}}
+    @media print{body{background:#fff}main{max-width:none;padding:0}.challenge{box-shadow:none}.challenges{gap:10px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Flutter AI Student Assistant</div>
+    <h1>One-Week Challenges</h1>
+    <p>Choose one enhancement to build and demonstrate. Use the acceptance criteria to check your work.</p>
+  </header>
+
+  <div class="challenges">
+    <article class="challenge">
+      <span class="number">Challenge 01</span>
+      <h2>Create Account and Sign In with Firebase Authentication</h2>
+      <p>Add a registration page and replace the workshop login with Firebase Authentication.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A student can create an account, sign in, and sign out.</li>
+        <li>Invalid details and authentication errors are shown clearly.</li>
+        <li>Passwords are not stored in Firestore.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 02</span>
+      <h2>Light/Dark Theme Toggle</h2>
+      <p>Let students choose a comfortable appearance.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A toggle switches between light and dark themes.</li>
+        <li>Text, buttons, and chat bubbles remain readable in both themes.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 03</span>
+      <h2>Clear Conversation</h2>
+      <p>Give students a way to start a fresh chat.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A clear button asks for confirmation before removing messages.</li>
+        <li>After confirmation, the empty chat screen appears.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 04</span>
+      <h2>Copy AI Responses</h2>
+      <p>Make it easy to reuse an answer in notes.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>Each AI response has a copy action.</li>
+        <li>A confirmation appears after the response is copied.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 05</span>
+      <h2>Message Timestamps</h2>
+      <p>Show when each question and answer was added.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>Each message displays a readable time.</li>
+        <li>The time remains correct while navigating the current conversation.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 06</span>
+      <h2>Suggested Questions</h2>
+      <p>Help students get started when the chat is empty.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>At least three suggested questions appear in the empty state.</li>
+        <li>Selecting one places it in the message field, ready to send.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 07</span>
+      <h2>Improve the Loading Indicator</h2>
+      <p>The app already has a spinner; make the waiting experience clearer.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A visible "Assistant is thinking..." indicator appears during a request.</li>
+        <li>It disappears after a response or error, and duplicate sends are prevented while waiting.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 08</span>
+      <h2>Retry a Failed AI Request</h2>
+      <p>Let students retry without typing their question again.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A failed request shows a clear error and a retry action.</li>
+        <li>Retry sends the same question without adding a duplicate question bubble.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 09</span>
+      <h2>Subject Selection</h2>
+      <p>Let students choose a subject such as mathematics, science, or programming.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>Students can select from at least three subjects.</li>
+        <li>The selected subject is visible and included in subsequent AI requests.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 10</span>
+      <h2>Study Modes</h2>
+      <p>Offer different ways to learn: explain, quiz, or summarize.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>Students can select one of the three modes.</li>
+        <li>Subsequent requests instruct the assistant to respond in the selected mode.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 11</span>
+      <h2>Favorite AI Responses</h2>
+      <p>Let students save useful answers on their device.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A student can save and remove an AI response from favorites.</li>
+        <li>Saved responses are available after restarting the app on the same device.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 12</span>
+      <h2>Search the Current Conversation</h2>
+      <p>Help students find an earlier message.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A search field filters or highlights matching messages.</li>
+        <li>Clearing the search restores the full conversation.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 13</span>
+      <h2>Font Size Controls</h2>
+      <p>Make chat messages easier to read.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>Students can increase and decrease message text size.</li>
+        <li>Text remains readable and does not overflow the screen.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 14</span>
+      <h2>Responsive Chat Layout</h2>
+      <p>Improve the experience on both phones and wider screens.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>The chat, message field, and buttons remain usable on phone and desktop widths.</li>
+        <li>Messages scroll correctly and text does not overflow.</li>
+      </ul>
+    </article>
+
+    <article class="challenge">
+      <span class="number">Challenge 15</span>
+      <h2>Chat History Panel with Firebase</h2>
+      <p>Save conversations in Firestore and show them in a history panel so students can reopen them later.</p>
+      <h3>Acceptance criteria</h3>
+      <ul>
+        <li>A signed-in student can start a new chat and see previous chats in a history panel.</li>
+        <li>Selecting a chat restores its messages in order, including after an app restart.</li>
+        <li>Firebase Authentication and Firestore rules restrict each student to their own chats.</li>
+        <li>Save or load failures are shown clearly.</li>
+      </ul>
+      <p class="note"><strong>Prerequisite:</strong> Complete challenge 1 first. Use dummy data during development; the workshop's existing plaintext login does not provide the authenticated identity needed to protect chat history.</p>
+    </article>
+  </div>
+</main>
+</body>
+</html>
